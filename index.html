@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hanifat Yusuf | Portfolio</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1f2937;
+    padding: 15px 40px;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #fbbf24;
+    text-decoration: underline;
+    font-size: 18px;
+}
+
+/* Sections */
+section {
+    padding: 60px 40px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1f2937;
+}
+
+/* About */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.about-container img {
+    width: 180px;
+    border-radius: 50%;
+}
+
+/* Skills */
+.skills-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.skill {
+    text-align: center;
+}
+
+.skill img {
+    width: 70px;
+}
+
+/* Projects */
+.projects-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.project {
+    border: 1px solid #ddd;
+    padding: 20px;
+    width: 280px;
+    border-radius: 10px;
+}
+
+/* Recommendations */
+.recommendation {
+    background: #f3f4f6;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+form {
+    margin-top: 20px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #1f2937;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Home Icon */
+.home-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #1f2937;
+    color: white;
+    padding: 12px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">Hanifat Yusuf</div>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#recommendations">Recommendations</a>
+    </nav>
+</header>
+
+<!-- About Me -->
+<section id="about">
+    <h2>About Me</h2>
+    <div class="about-container">
+        <img src="https://via.placeholder.com/180" alt="Profile Image">
+        <div>
+            <h3>Hanifat Yusuf</h3>
+            <p>
+                I am a passionate web developer with experience in building responsive
+                and interactive websites using HTML, CSS, and JavaScript. I enjoy
+                solving problems, learning new technologies, and creating digital
+                experiences that are user-friendly and impactful.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-container">
+        <div class="skill">
+            <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png">
+            <p>HTML5</p>
+        </div>
+        <div class="skill">
+            <img src="https://cdn-icons-png.flaticon.com/512/732/732190.png">
+            <p>CSS3</p>
+        </div>
+        <div class="skill">
+            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png">
+            <p>JavaScript</p>
+        </div>
+        <div class="skill">
+            <img src="https://cdn-icons-png.flaticon.com/512/919/919851.png">
+            <p>Git & GitHub</p>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-container">
+        <div class="project">
+            <h4>Student Management System</h4>
+            <p>A responsive web app for managing student records using JavaScript.</p>
+        </div>
+        <div class="project">
+            <h4>E-commerce Landing Page</h4>
+            <p>Designed and developed a modern landing page with smooth navigation.</p>
+        </div>
+        <div class="project">
+            <h4>Personal Blog Website</h4>
+            <p>Created a clean blog platform with dynamic content display.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Recommendations -->
+<section id="recommendations">
+    <h2>Recommendations</h2>
+
+    <div id="recommendation-list">
+        <div class="recommendation">"Hanifat is highly dedicated and delivers quality work consistently."</div>
+        <div class="recommendation">"She has strong problem-solving skills and great attention to detail."</div>
+        <div class="recommendation">"A reliable developer who works well in team environments."</div>
+    </div>
+
+    <form onsubmit="addRecommendation(event)">
+        <label>Add Recommendation:</label>
+        <textarea id="newRecommendation" required></textarea>
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+<!-- Home Icon -->
+<a href="#" class="home-icon">↑</a>
+
+<script>
+function addRecommendation(event) {
+    event.preventDefault();
+    let input = document.getElementById("newRecommendation");
+    let newRec = document.createElement("div");
+    newRec.className = "recommendation";
+    newRec.innerText = '"' + input.value + '"';
+    document.getElementById("recommendation-list").appendChild(newRec);
+    alert("Thank you! Your recommendation has been added successfully.");
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
